@@ -13,6 +13,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: "islami",
+      debugShowCheckedModeBanner: false,
       initialRoute: AppRoutes.mainLayOut,
       routes: {
          AppRoutes.mainLayOut:(_) => MainLayout()
