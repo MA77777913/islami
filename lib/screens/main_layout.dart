@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:islami/models/tap_info.dart';
+import 'package:islami/tabs/quran_tab/quran_tap_content.dart';
 import 'package:islami/utils/app_colors.dart';
 
 class MainLayout extends StatefulWidget {
@@ -15,7 +16,7 @@ class _MainLayoutState extends State<MainLayout> {
     TapInfo(
       label: "Quran",
       backgroundImage: "asstes/image/Background.png",
-      content: Container(),
+      content: const  QuranTapContent(),
       iconPath: "asstes/image/quran.png",
     ),
     TapInfo(
@@ -48,16 +49,16 @@ class _MainLayoutState extends State<MainLayout> {
   Widget build(BuildContext context) {
     return Scaffold(
       bottomNavigationBar: NavigationBar(
-        onDestinationSelected:(index){
-        setState(() {
-          selectedIndex = index;
-        });
+        onDestinationSelected: (index) {
+          setState(() {
+            selectedIndex = index;
+          });
         },
         selectedIndex: selectedIndex,
         backgroundColor: AppColors.primary,
         indicatorColor: AppColors.dark.withValues(alpha: .6),
         labelBehavior: NavigationDestinationLabelBehavior.onlyShowSelected,
-        labelTextStyle:WidgetStateProperty.all(TextStyle(color: Colors.white)),
+        labelTextStyle: WidgetStateProperty.all(TextStyle(color: Colors.white)),
         destinations: List.generate(
           tabs.length,
           (index) => NavigationDestination(
@@ -70,6 +71,20 @@ class _MainLayoutState extends State<MainLayout> {
           ),
         ),
       ),
+      body:Stack(
+        children: [
+
+          Image.asset(
+
+            tabs[selectedIndex].backgroundImage,
+            fit: BoxFit.cover,
+            width: double.infinity,
+          ),
+          tabs[selectedIndex].content,
+        ],
+      )
+
+
     );
   }
 }
