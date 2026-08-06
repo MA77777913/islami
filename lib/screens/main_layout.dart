@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:islami/models/tap_info.dart';
+import 'package:islami/tabs/Radio_tap/radio_content.dart';
 import 'package:islami/tabs/quran_tab/quran_tap_content.dart';
+import 'package:islami/tabs/sabha_tab/sabha_content.dart';
+import 'package:islami/utils/app_assets.dart';
 import 'package:islami/utils/app_colors.dart';
 
 class MainLayout extends StatefulWidget {
@@ -27,14 +30,14 @@ class _MainLayoutState extends State<MainLayout> {
     ),
     TapInfo(
       label: "Sebha",
-      backgroundImage: "asstes/image/Background.png",
-      content: Container(),
+      backgroundImage: AppAssets.sebhaioBack,
+      content: SabhaContent(),
       iconPath: "asstes/image/Sebha.png",
     ),
     TapInfo(
       label: "Radio",
-      backgroundImage: "asstes/image/Background.png",
-      content: Container(),
+      backgroundImage: AppAssets.radioBack,
+      content: RadioContent(),
       iconPath: "asstes/image/Radio.png",
     ),
     TapInfo(

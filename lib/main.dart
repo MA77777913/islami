@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:introduction_screen/introduction_screen.dart';
+import 'package:islami/SharedPreferences/shared_preferences.dart';
 import 'package:islami/provider/most_provider.dart';
+import 'package:islami/screens/inro_screen.dart';
 import 'package:islami/screens/main_layout.dart';
 import 'package:islami/screens/sura_details_screen.dart';
 import 'package:islami/utils/app_colors.dart';
@@ -7,7 +10,10 @@ import 'package:islami/utils/app_routes.dart';
 import 'package:islami/utils/app_text_style.dart';
 import 'package:provider/provider.dart';
 
-void main() {
+void main()async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await SharedPrefe.init();
   runApp(const MyApp());
 }
 
@@ -38,10 +44,12 @@ class MyApp extends StatelessWidget {
           ),
         ),
         debugShowCheckedModeBanner: false,
-        initialRoute: AppRoutes.mainLayOut,
+        initialRoute:SharedPrefe.isFirstTimes()  ?
+        AppRoutes.introductionScreen :AppRoutes.mainLayOut ,
         routes: {
           AppRoutes.mainLayOut: (_) => MainLayout(),
           AppRoutes.suraDetails: (_) => SuraDetailsScreen(),
+          AppRoutes.introductionScreen: (_) => InroScreen(),
         },
       ),
     );
